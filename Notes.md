@@ -2,7 +2,9 @@
 
 Google CoLab is a great way to collaborate on python code. in real-time.
 
-# Pandas
+
+# Module 2 - Exploratory Data Analysis (EDA)
+## Pandas
 Pandas is a library (ie. a bunch of code that somebody else wrote) that is ubiquitously used in the data analytics world to load, clean, analyze, and export data. It is pre-installed into Google Colab and simply needs to be imported using the import command to use it in the Python code.
 
     import pandas as pd    
@@ -12,6 +14,8 @@ Pandas imports data as DataFrames, which are special tables.
     df = pd.read_csv('titanic.csv')
 
 ## Dataframes 
+Dataframes are essentially Microsoft Excel spreadsheets with superpowers, since they come with methods for accessing and manipulating data built in.
+
 Properties
  - df.shape
  
@@ -27,4 +31,116 @@ DataFrame Export
         df.to_csv('new_titanic.csv')
     Export the dataframe as an Excel file
         df.to_excel('new_titanic.xlsx')
+
+### Querying a Dataframe
+.loc[ Row_index , Column_name ]
+    Uses named indexes
+> Ex.
+df.loc[ 3 , 'Name' ]
+
+.iloc[ Row_index , Column_index ]
+    Uses a column index, in this example Name is 4th column (So position 3 since we start with 0).
+> Ex.
+df.iloc[ 3 , 3 ]
+
+Grabbing multiple things at once uses the colon ( : ).
+
+    # Get a range of rows and a single column
+    df.loc[3:7, 'Name']
+
+    # Get a single row and a range of columns
+    df.loc[50, 'Name':'SibSp']
+
+    # Get a range of rows and a range of columns
+    df.loc[3:7, 'Name':'SibSp']
+
+    # Get a range of rows and all columns
+    df.loc[3:7, :]
+
+    # Get all rows and a range of columns
+    df.loc[:, 'Name':'SibSp']
+
+    # This code gets three specific rows of data with named indexes 4, 12, and 844
+    # It only gets the columns 'Name', 'Age', and 'Fare'
+    df.loc[[4, 12, 844], ['Name', 'Age', 'Fare']]
+
+Shorthand for grabbing an entire column
+
+    df["Fare"]
+
+Count rows with the .value_counts() function after our query.
+You can then get a percentage by passing a normalize=true argument to the value_counts() function.
+
+### Modify Data
+Generally hardcoding changes is bad, you should use functions for rounding/data alterations when possible.
+
+Change a single value
+>df.loc[1, 'Fare'] = 71.28
+
+Changing entire columns
+> df['Fare'] = round(df['Fare'], 2)
+df['Embarked'] = df['Embarked'].replace({'S': 'Southampton', 'C': 'Cherbourg', 'Q': 'Queenstown'})
+
+Add a column
+    Simply set a column name that doesn't exist yet
+>df['Fare Value in 2023'] = df['Fare'] * 30.9329
+
+Delete a column
+>df = df.drop(columns=['Cabin'])
+
+Delete a row
+> df = df.drop(index=[1, 889]
+
+Sort data
+>df = df.sort_values(by='Fare', ascending=False)
+
+### Descriptive Statistics
+- Count - Counts how many total observations are in a data set.
+- Count unique - Counts how many distinct observations are in a data set.
+- Sum - The result of adding up all the values in a data set.
+- Average (mean) - Computed by dividing the sum by the count. The average gives an approximation to the center of the data set, although it is heavily affected by outliers (extreme values).
+- Median - The middle number after sorting. Approximates the center of a data set and represents a typical observation.
+- Percentile - Similar to the median (the median is the 50th percentile) but is the value at the nth percentile in a data set.
+- Minimum/maximum - The smallest/largest values in a data set.
+- Correlation (R) - Measures the strength and direction of the linear relationship between two numerical variables.
+
+| Descriptive Statistic |       Method       |
+|:---------------------:|:------------------:|
+|         Count         |    `.count()`     |
+|      Count Unique     |   `.nunique()`    |
+|          Sum          |      `.sum()`      |
+|        Average        |     `.mean()`      |
+|        Median         |    `.median()`     |
+|  Standard Deviation   |    `.std()`      |
+|      Percentile       |   `.quantile(0.25)`    |
+|      Correlation      |  `.corr()` |
+|        Minimum        |      `.min()`      |
+|        Maximum        |      `.max()`      |
+|      Count Null Values        |      `.isna().sum()`      |
+
+Note: Correlation requires two selected columns.
+
+Usually it's best to select a single column and perform the function on that isolated column.
+
+### GroupBy and Aggregate
+
+What was the average age of each passenger considering where they embarked from?
+
+    df[['Age', 'Embarked']].groupby('Embarked').mean()
+
+How many people survived and how many people died from each passenger class?
+
+    df[['PassengerId', 'Pclass', 'Survived']].groupby(['Survived', 'Pclass']).count().reset_index()
+
+What is the average age and fare each passnger paid, considering gender and survival?
+
+    df.groupby(['Sex', 'Survived']).agg({'Fare': 'mean', 'Age': 'mean'})
+
+What is the average fare per passenger class?
+
+    df.groupby('Pclass').agg({'Fare': 'mean'})
+
+What is the average, median, and standard deviation of Fare for each Sex of passengers on the Titanic?
+
+    df.groupby('Sex').agg({'Fare': ['mean', 'median', 'std']})
 
