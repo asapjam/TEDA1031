@@ -144,3 +144,25 @@ What is the average, median, and standard deviation of Fare for each Sex of pass
 
     df.groupby('Sex').agg({'Fare': ['mean', 'median', 'std']})
 
+## Module 3 - Conditions and Filtering
+Conditions are the if/else statements we are familiar with.
+
+### Filtering
+Done fundamentally by using comparison operators.
+Essentially filters are saved as new dataframes (which are then assigned to variables) that only include the data you're filtering for.
+
+For example, if you wanted to find all the passengers that were in first-class:
+    df['Pclass'] == 1
+If you wanted to save this as it's own dataframe:
+    first_class = df[df['Pclass'] == 1]
+If you then wanted to find the average fare for first-class:
+    first_class['Fare'].mean()
+
+Pandas requires you to use symbols to represent "and", "or" and "not"
+They are &, |, and ~ respectively.
+
+For example:
+    (df['Sex'] == 'male') & (df['Age'] < 30)
+    df[~(df['Pclass'] == 1) & (df['Sex'] == 'male')]
+    old_survivors = df[(df["Survived"] == 1) & (df["Age"] > 50)]
+    old_survivors["Fare"].mean()
