@@ -166,3 +166,75 @@ For example:
     df[~(df['Pclass'] == 1) & (df['Sex'] == 'male')]
     old_survivors = df[(df["Survived"] == 1) & (df["Age"] > 50)]
     old_survivors["Fare"].mean()
+
+## Module 4: Dictionaries, Lists, & Loops
+
+Dictionaries:
+
+    x = {
+    "Age" : 3
+    "Color" : "Blue"
+    }
+
+- .pop("key_name")
+  - Removes a key-value pair.
+- x["Age"]
+  - returns the value 3.
+
+Lists:
+
+    my_list = [1, 2, 3, 'four', 'five']  # list with integers and strings
+    empty_list = []  # an empty list
+    nested_list = [[1, 2], [3, 4], [5, 6]]  # a list of lists
+
+- .remove("list_entry")
+  - Removes the item from the List.
+- .append("new_entry")
+  - Adds a List entry.
+- .pop(0)
+  - Removes an item by its index position.
+
+Combined:
+
+    state_1 = {
+    'state': 'Utah',
+    'precipitation': 3.1,
+    'temperature': 79.4
+    }
+    state_2 = {
+        'state': 'Idaho',
+        'precipitation': 6.3,
+        'temperature': 83.1
+    }
+    
+    state_3 = {
+        'state': 'Wyoming',
+        'precipitation': 8.0,
+        'temperature': 94.4
+    }
+    
+    # Create a list of dictionaries
+    states = [state_1, state_2, state_3]
+    print(states)
+
+    # Get the temperature of the first state
+    states[0]['temperature']
+
+For Loops:
+
+    movies = ['Nacho Libre', 'Jaws', 'Encanto']
+    
+    for movie in movies:
+        print(movie)
+
+In Pandas:
+
+    counter = {} # The counter is a dictionary that will hold all of the programming languages as keys, and the counts of how many times they appeared as values
+    
+    for i, row in df.iterrows():
+        for language in eval(row['LanguageHaveWorkedWith']):
+            if language in counter:  # This line checks to see if the language currently being viewed already exists as a key in the counter dictionary
+                counter[language] += 1  # Notice that language is not in quotation marks. That is because we want language to represent whatever language is in the data, not the literal word "language"
+            else:
+                counter[language] = 1
+
